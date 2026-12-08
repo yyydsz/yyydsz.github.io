@@ -1,0 +1,144 @@
+@import "tailwindcss";
+
+@theme {
+  --color-canvas: #F3F5F8;
+  --color-canvas-subtle: #EAEFF5;
+  --color-surface: #FFFFFF;
+  --color-ink: #121824;
+  --color-ink-secondary: #3E4A5E;
+  --color-ink-muted: #5A677D;
+  --color-border-hairline: #DCE3EC;
+  --color-border-strong: #C3CEDD;
+  --color-chassis: #111722;
+  --color-chassis-elevated: #172030;
+  --color-chassis-well: #0B1018;
+  --color-chassis-border: #253145;
+  --color-chassis-ink: #EBF0F7;
+  --color-chassis-muted: #93A4BD;
+  --color-signal: #1D4ED8;
+  --color-signal-bright: #3B82F6;
+  --color-signal-soft: #E8F0FE;
+  --color-compliance: #B45309;
+  --color-compliance-bright: #F59E0B;
+  --color-compliance-soft: #FEF3C7;
+  --color-emerald-led: #10B981;
+
+  --font-serif: "Newsreader Variable", "Noto Serif SC", "Source Han Serif SC", "Songti SC", "STSong", "PingFang SC", "Microsoft YaHei", Georgia, serif;
+  --font-sans: "IBM Plex Sans", "Noto Sans SC", "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "JetBrains Mono", "Noto Sans SC", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    margin: 0;
+    background-color: var(--color-canvas);
+    color: var(--color-ink);
+    overflow-x: clip;
+    line-height: 1.7;
+  }
+
+  ::selection {
+    background-color: rgba(29, 78, 216, 0.16);
+    color: var(--color-ink);
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-signal);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+}
+
+/* Signature Milled Anodized Chassis styling */
+.instrument-chassis {
+  background:
+    radial-gradient(120% 80% at var(--spot-x, 50%) var(--spot-y, 0%), rgba(59, 130, 246, 0.14), transparent 55%),
+    linear-gradient(180deg, #161E2D 0%, #101621 48%, #0C111B 100%);
+  box-shadow:
+    0 24px 56px -18px rgba(12, 18, 30, 0.34),
+    0 4px 12px -2px rgba(12, 18, 30, 0.14),
+    inset 0 1px 0 rgba(255, 255, 255, 0.12),
+    inset 0 -1px 0 rgba(0, 0, 0, 0.55);
+}
+
+.instrument-well {
+  background-color: #090E16;
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.13) 1px, transparent 1px);
+  background-size: 20px 20px;
+  box-shadow:
+    inset 0 2px 10px rgba(0, 0, 0, 0.65),
+    inset 0 0 0 1px rgba(148, 163, 184, 0.12);
+}
+
+/* Subtle architectural blueprint grid for dark strip */
+.blueprint-grid {
+  background-image:
+    linear-gradient(to right, rgba(148, 163, 184, 0.06) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(148, 163, 184, 0.06) 1px, transparent 1px);
+  background-size: 36px 36px;
+}
+
+/* Balanced CJK & Latin heading rhythm */
+.heading-balance {
+  text-wrap: balance;
+}
+
+/* Clean scrollbars for code & drawer */
+.thin-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.thin-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb {
+  background: rgba(148, 163, 184, 0.3);
+  border-radius: 999px;
+}
+
+.thin-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(148, 163, 184, 0.5);
+}
+
+@keyframes pulse-signal {
+  0%, 100% {
+    opacity: 0.45;
+  }
+  50% {
+    opacity: 1;
+  }
+}
+
+.led-pulse {
+  animation: pulse-signal 2.4s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .led-pulse {
+    animation: none;
+    opacity: 0.9;
+  }
+
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
