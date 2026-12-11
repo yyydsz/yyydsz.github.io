@@ -126,6 +126,53 @@
   animation: pulse-signal 2.4s ease-in-out infinite;
 }
 
+/* Smooth GPU-accelerated dual-direction marquee */
+@keyframes marquee-left {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marquee-right {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marquee-left 36s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marquee-right 42s linear infinite;
+  will-change: transform;
+}
+
+.marquee-shell:hover .marquee-track-left,
+.marquee-shell:hover .marquee-track-right {
+  animation-play-state: paused;
+}
+
+/* Horizontal swipe snap fallback (no visible ugly scrollbar) */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
@@ -134,6 +181,11 @@
   .led-pulse {
     animation: none;
     opacity: 0.9;
+  }
+
+  .marquee-track-left,
+  .marquee-track-right {
+    animation: none;
   }
 
   *, *::before, *::after {

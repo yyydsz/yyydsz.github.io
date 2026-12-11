@@ -1,6 +1,7 @@
 import { useState } from 'react'
 import { ArrowUp, Check, Copy, Github, Mail, ShieldCheck } from 'lucide-react'
 import { PROFILE } from '../data/profile'
+import { ScrollReveal } from './RevealPrimitives'
 
 export function Footer() {
   const [copied, setCopied] = useState(false)
@@ -18,11 +19,23 @@ export function Footer() {
   return (
     <footer className="border-t border-border-hairline bg-surface">
       <div className="mx-auto max-w-[1140px] px-5 py-16 sm:px-8 sm:py-20">
-        <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
-          <div className="lg:col-span-7">
-            <h2 className="heading-balance font-serif text-2xl font-medium text-ink sm:text-[32px] sm:leading-[1.32]">
-              欢迎交流 AI Agent 工作流、<span className="whitespace-nowrap">底层技术学习</span>或<span className="whitespace-nowrap">未来创业构想。</span>
-            </h2>
+        <ScrollReveal>
+          <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:items-end">
+            <div className="lg:col-span-7">
+              <div className="mb-4 inline-flex items-center gap-2.5 rounded-full border border-border-hairline bg-canvas px-3 py-1.5">
+                <img
+                  src="/images/avatar.jpg"
+                  alt={PROFILE.handle}
+                  className="h-5 w-5 rounded-full object-cover"
+                />
+                <span className="font-mono text-xs font-medium text-ink">
+                  {PROFILE.handle}
+                </span>
+              </div>
+
+              <h2 className="heading-balance font-serif text-2xl font-medium text-ink sm:text-[32px] sm:leading-[1.32]">
+                欢迎交流 AI Agent 工作流、<span className="whitespace-nowrap">底层技术学习</span>或<span className="whitespace-nowrap">未来创业构想。</span>
+              </h2>
             <p className="mt-3 max-w-xl text-sm leading-relaxed text-ink-secondary">
               如果你也在折腾 AI 工具链、MCP / Skill 实践，或者同样在探索独立的 AI 产品方向，随时写信给我，或在 GitHub 上打个招呼。
             </p>
@@ -76,7 +89,8 @@ export function Footer() {
               <span>回到顶部</span>
             </a>
           </div>
-        </div>
+          </div>
+        </ScrollReveal>
 
         {/* Bottom Compliance & Copyright Strip */}
         <div className="mt-12 flex flex-col gap-4 border-t border-border-hairline pt-7 text-xs text-ink-muted sm:flex-row sm:items-center sm:justify-between">

@@ -15,6 +15,8 @@ export interface BlogPost {
   excerpt: string
   readingTime: string
   seriesTag: string
+  coverImage: string
+  coverAlt: string
   hasComplianceTag?: boolean
   blocks: PostBlock[]
 }
@@ -36,6 +38,8 @@ export const BLOG_POSTS: BlogPost[] = [
       '复盘我在授权学习环境中如何通过 MCP 桥接本地分析工具，并用 Skill 约束模型分析步骤，把零散问答升级为可复核的逆向研究工作流。',
     readingTime: '6 分钟阅读',
     seriesTag: '工作流实践',
+    coverImage: '/images/reverse-lab.jpg',
+    coverAlt: '光学放大镜下的微电路结构，呼应 AI + MCP + Skill 合法合规逆向分析实践',
     hasComplianceTag: true,
     blocks: [
       {
@@ -113,6 +117,8 @@ workflow:
       '熟悉多种 AI Agent 工具之后，我越来越确信：拉开工程效率差距的不是谁会背更多提示词技巧，而是上下文组织与确定性验证闭环。',
     readingTime: '5 分钟阅读',
     seriesTag: '工程方法',
+    coverImage: '/images/agent-architecture.jpg',
+    coverAlt: '模块化光路架构视觉，呼应可控 AI Agent 工作流编排',
     blocks: [
       {
         type: 'paragraph',
@@ -170,6 +176,8 @@ workflow:
       '身处一所普通民办本科学校，我没有名校光环，也不想把精力浪费在焦虑里。写下大三这一年我如何借 AI 工具与硬核技术栈建立自己的护城河。',
     readingTime: '4 分钟阅读',
     seriesTag: '个人随笔',
+    coverImage: '/images/studio-optics.jpg',
+    coverAlt: '光学仪器与棱镜在瓷白石面上的光影折射，呼应工程视野与个人突围',
     blocks: [
       {
         type: 'paragraph',
@@ -212,6 +220,8 @@ workflow:
       '从合法合规的二进制与协议学习中，我逐渐建立起一种不同于常规业务开发的视角：任何高层框架之下，都只是数据结构、状态机与边界条件。',
     readingTime: '5 分钟阅读',
     seriesTag: '安全与底层',
+    coverImage: '/images/reverse-lab.jpg',
+    coverAlt: '暗调晶圆微距结构，呼应透过抽象看本质的系统观',
     hasComplianceTag: true,
     blocks: [
       {
@@ -252,6 +262,8 @@ workflow:
       '希望未来通过 AI 创业，不是一句热血口号。大三这一年，我开始用产品和工程双重视角，记录那些真正经得起推敲的 AI 创业判断。',
     readingTime: '5 分钟阅读',
     seriesTag: '创业笔记',
+    coverImage: '/images/venture-pavilion.jpg',
+    coverAlt: '极简晨光建筑空间与透明玻璃柱，呼应 AI 创业思考与独立产品愿景',
     blocks: [
       {
         type: 'paragraph',

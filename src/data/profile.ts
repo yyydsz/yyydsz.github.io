@@ -20,6 +20,8 @@ export interface ResearchTrack {
   principles: string
   complianceBadge?: string
   diagramType: 'frontier' | 'agent' | 'reverse' | 'venture'
+  image: string
+  imageAlt: string
 }
 
 export const RESEARCH_TRACKS: ResearchTrack[] = [
@@ -36,6 +38,8 @@ export const RESEARCH_TRACKS: ResearchTrack[] = [
     ],
     principles: '先跑通最小闭环，再谈抽象判断。',
     diagramType: 'frontier',
+    image: '/images/studio-optics.jpg',
+    imageAlt: '精密光学仪器与棱镜的微距摄影，象征对 AI 前沿能力的清晰观测',
   },
   {
     id: 'agent-workflow',
@@ -50,6 +54,8 @@ export const RESEARCH_TRACKS: ResearchTrack[] = [
     ],
     principles: '确定性校验决定工作流上限，提示词只负责起点。',
     diagramType: 'agent',
+    image: '/images/agent-architecture.jpg',
+    imageAlt: '磨砂光学玻璃模块与深岩灰金属节点通过钴蓝光路互联，象征 AI Agent 工作流编排',
   },
   {
     id: 'reverse-security',
@@ -65,6 +71,8 @@ export const RESEARCH_TRACKS: ResearchTrack[] = [
     principles: '看清系统如何运转，始终守住合法与授权的底线。',
     complianceBadge: '严格限定合法合规学习与授权研究',
     diagramType: 'reverse',
+    image: '/images/reverse-lab.jpg',
+    imageAlt: '光学放大镜下带有琥珀与钴蓝微光的蚀刻晶圆结构，象征合法合规的软件底层逆向学习',
   },
   {
     id: 'ai-venture',
@@ -79,6 +87,8 @@ export const RESEARCH_TRACKS: ResearchTrack[] = [
     ],
     principles: '先成为能独立交付完整系统的人，再谈创业放大杠杆。',
     diagramType: 'venture',
+    image: '/images/venture-pavilion.jpg',
+    imageAlt: '清朗晨光与几何清水混凝土建筑空间中的透明棱柱，象征面向未来的 AI 创业愿景',
   },
 ]
 

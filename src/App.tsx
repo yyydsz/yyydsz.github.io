@@ -1,8 +1,12 @@
 import { useCallback, useEffect, useState } from 'react'
 import { motion, useReducedMotion } from 'framer-motion'
 import { BookOpen, Check, Copy, Github } from 'lucide-react'
+import { OpeningCurtain } from './components/OpeningCurtain'
 import { Navbar } from './components/Navbar'
 import { PrecisionWorkbench } from './components/PrecisionWorkbench'
+import { SignalMarquee } from './components/SignalMarquee'
+import { ParallaxShowcase } from './components/ParallaxShowcase'
+import { HorizontalGallery } from './components/HorizontalGallery'
 import { ResearchTracks } from './components/ResearchTracks'
 import { McpPipelineSection } from './components/McpPipelineSection'
 import { BlogArchive } from './components/BlogArchive'
@@ -21,10 +25,16 @@ function getPostFromHash(): BlogPost | null {
 
 export function App() {
   const prefersReducedMotion = useReducedMotion()
+  const [introReady, setIntroReady] = useState(Boolean(prefersReducedMotion))
+  const [selectedTrackIndex, setSelectedTrackIndex] = useState(0)
   const [activePost, setActivePost] = useState<BlogPost | null>(() =>
     typeof window !== 'undefined' ? getPostFromHash() : null,
   )
   const [copiedEmail, setCopiedEmail] = useState(false)
+
+  const handleIntroComplete = useCallback(() => {
+    setIntroReady(true)
+  }, [])
 
   useEffect(() => {
     const onHashChange = () => {
@@ -42,7 +52,11 @@ export function App() {
   const closePost = useCallback(() => {
     setActivePost(null)
     if (window.location.hash.startsWith('#post/')) {
-      window.history.replaceState(null, '', window.location.pathname + window.location.search)
+      window.history.replaceState(
+        null,
+        '',
+        window.location.pathname + window.location.search,
+      )
     }
   }, [])
 
@@ -58,6 +72,9 @@ export function App() {
 
   return (
     <div className="min-h-screen bg-canvas text-ink">
+      {/* Opening Optical Curtain Choreography */}
+      <OpeningCurtain onComplete={handleIntroComplete} />
+
       <a
         href="#main-content"
         className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-50 focus:rounded-lg focus:bg-chassis focus:px-4 focus:py-2 focus:text-sm focus:text-white"
@@ -65,7 +82,8 @@ export function App() {
         跳到正文内容
       </a>
 
-      <Navbar />
+      {/* Morphing Sticky Navigation + Interactive Hover Menus */}
+      <Navbar onSelectTrack={setSelectedTrackIndex} onOpenPost={openPost} />
 
       <main id="main-content">
         {/* HERO SECTION — Asymmetric Studio Editorial + Signature Interactive Workbench */}
@@ -76,15 +94,21 @@ export function App() {
           <div className="grid grid-cols-1 gap-10 lg:grid-cols-12 lg:gap-10 lg:items-center">
             {/* Left Editorial Statement */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 12 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55, ease: [0.22, 1, 0.36, 1] }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 18 }}
+              animate={
+                introReady || prefersReducedMotion
+                  ? { opacity: 1, y: 0 }
+                  : { opacity: 0, y: 18 }
+              }
+              transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-5"
             >
-              <div className="inline-flex items-center gap-2 rounded-full border border-border-hairline bg-surface px-3.5 py-1.5 text-xs font-medium text-ink-secondary shadow-[0_1px_2px_rgba(18,24,36,0.04)]">
-                <span
-                  className="h-1.5 w-1.5 rounded-full bg-signal"
-                  aria-hidden="true"
+              {/* Identity Pill with Real GitHub Avatar */}
+              <div className="inline-flex items-center gap-2.5 rounded-full border border-border-hairline bg-surface py-1 pl-1.5 pr-3.5 text-xs font-medium text-ink-secondary shadow-[0_1px_3px_rgba(18,24,36,0.05)]">
+                <img
+                  src="/images/avatar.jpg"
+                  alt="yyydsz 头像"
+                  className="h-6 w-6 rounded-full object-cover ring-1 ring-border-hairline"
                 />
                 <span>{PROFILE.identityShort}</span>
               </div>
@@ -147,9 +171,13 @@ export function App() {
 
             {/* Right Signature Tactile Instrument Workbench */}
             <motion.div
-              initial={prefersReducedMotion ? false : { opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.12, ease: [0.22, 1, 0.36, 1] }}
+              initial={prefersReducedMotion ? false : { opacity: 0, y: 24, scale: 0.985 }}
+              animate={
+                introReady || prefersReducedMotion
+                  ? { opacity: 1, y: 0, scale: 1 }
+                  : { opacity: 0, y: 24, scale: 0.985 }
+              }
+              transition={{ duration: 0.72, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
               className="lg:col-span-7"
             >
               <PrecisionWorkbench />
@@ -157,16 +185,28 @@ export function App() {
           </div>
         </section>
 
-        {/* SECTION 2 — Asymmetric Focus Tracks */}
-        <ResearchTracks />
+        {/* DUAL-TRACK SIGNAL MARQUEE */}
+        <SignalMarquee />
 
-        {/* SECTION 3 — Dark Blueprint Foldout: AI + MCP + Skill Pipeline */}
+        {/* PARALLAX + CLIP-PATH APERTURE MASK REVEAL */}
+        <ParallaxShowcase />
+
+        {/* STICKY HORIZONTAL SCROLL VISUAL GALLERY */}
+        <HorizontalGallery onOpenPost={openPost} />
+
+        {/* RESEARCH FOCUS TRACKS (with Photography + Vector Schematics) */}
+        <ResearchTracks
+          selectedIndex={selectedTrackIndex}
+          onSelectIndex={setSelectedTrackIndex}
+        />
+
+        {/* DARK BLUEPRINT FOLDOUT: AI + MCP + Skill Pipeline */}
         <McpPipelineSection />
 
-        {/* SECTION 4 — Single-Page Blog Archive */}
+        {/* SINGLE-PAGE BLOG ARCHIVE */}
         <BlogArchive onOpenPost={openPost} />
 
-        {/* SECTION 5 — Honest About & Personal Coordinates */}
+        {/* HONEST ABOUT + PORTRAIT IDENTITY CARD */}
         <AboutTrajectory />
       </main>
 

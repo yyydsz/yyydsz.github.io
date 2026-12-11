@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import { AnimatePresence, motion, useReducedMotion } from 'framer-motion'
 import { Check, ChevronLeft, ChevronRight, Copy, ShieldCheck, X } from 'lucide-react'
 import { BLOG_POSTS, type BlogPost } from '../data/posts'
+import { PROFILE } from '../data/profile'
 
 interface ArticleDrawerProps {
   post: BlogPost | null
@@ -146,12 +147,42 @@ export function ArticleDrawer({ post, onClose, onSelectPost }: ArticleDrawerProp
               className="thin-scroll flex-1 overflow-y-auto px-5 py-8 sm:px-10 sm:py-10"
             >
               <header className="border-b border-border-hairline pb-7">
-                {post.hasComplianceTag && (
-                  <div className="mb-4 inline-flex items-center gap-1.5 rounded-full border border-compliance/25 bg-compliance-soft px-3 py-1 text-xs font-medium text-compliance">
-                    <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
-                    <span>合法合规学习研究记录</span>
+                {/* Editorial Mask-Revealed Cover Image */}
+                <motion.div
+                  key={`cover-${post.slug}`}
+                  initial={
+                    prefersReducedMotion
+                      ? false
+                      : { clipPath: 'inset(14% 0% 14% 0% round 14px)', opacity: 0.7 }
+                  }
+                  animate={{ clipPath: 'inset(0% 0% 0% 0% round 14px)', opacity: 1 }}
+                  transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1] }}
+                  className="mb-6 h-44 sm:h-52 w-full overflow-hidden rounded-xl border border-border-hairline bg-chassis"
+                >
+                  <img
+                    src={post.coverImage}
+                    alt={post.coverAlt}
+                    className="h-full w-full object-cover"
+                  />
+                </motion.div>
+
+                <div className="mb-4 flex flex-wrap items-center gap-2.5">
+                  <div className="inline-flex items-center gap-2 rounded-full border border-border-hairline bg-canvas px-2.5 py-1 text-xs text-ink-secondary">
+                    <img
+                      src="/images/avatar.jpg"
+                      alt={PROFILE.handle}
+                      className="h-4 w-4 rounded-full object-cover"
+                    />
+                    <span className="font-medium text-ink">{PROFILE.handle}</span>
                   </div>
-                )}
+
+                  {post.hasComplianceTag && (
+                    <div className="inline-flex items-center gap-1.5 rounded-full border border-compliance/25 bg-compliance-soft px-3 py-1 text-xs font-medium text-compliance">
+                      <ShieldCheck className="h-3.5 w-3.5" aria-hidden="true" />
+                      <span>合法合规学习研究记录</span>
+                    </div>
+                  )}
+                </div>
 
                 <h2
                   id="drawer-post-title"
